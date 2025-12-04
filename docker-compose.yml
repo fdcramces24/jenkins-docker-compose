@@ -5,17 +5,11 @@ services:
     image: jenkins/jenkins:lts
     container_name: jenkins
     restart: unless-stopped
-    networks:
-      - jenkins-network
-    ports:
-      - "8080:8080"  # Jenkins web interface
-      - "50000:50000" # Jenkins agent
+    network_mode: "host" # Allows access to ports 80/443
     volumes:
       - jenkins_home:/var/jenkins_home
-
-networks:
-  jenkins-network:
-    driver: bridge
+      - /etc/letsencrypt:/etc/letsencrypt
+      - /etc/nginx:/etc/nginx
 
 volumes:
   jenkins_home:
